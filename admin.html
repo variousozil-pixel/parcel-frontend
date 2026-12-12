@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous" />
+  <link rel="stylesheet" href="style.css" />
+  <title>Admin - Parcel Management System</title>
+</head>
+<body>
+<nav id="nav"></nav>
+<main class="container py-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h4 mb-0">Admin</h1>
+    <span class="small text-muted"><span id="liveDot" class="live-dot"></span><span id="liveText">checking...</span></span>
+  </div>
+
+  <div class="nav-pills d-flex flex-wrap gap-2 mb-3">
+    <button class="btn btn-light" data-tab="dashTab" type="button">Dashboard</button>
+    <button class="btn btn-light" data-tab="shipTab" type="button">Shipments</button>
+    <button class="btn btn-light" data-tab="runsTab" type="button">Delivery runs</button>
+    <button class="btn btn-light" data-tab="usersTab" type="button">Users</button>
+    <button class="btn btn-light" data-tab="pricesTab" type="button">Prices</button>
+    <button class="btn btn-light" data-tab="sessionsTab" type="button">Active sessions</button>
+    <button class="btn btn-light" data-tab="logTab" type="button">Security log</button>
+  </div>
+  <div id="adminMsg"></div>
+
+  <section id="dashTab" class="tab-section">
+    <div id="dashCards" class="row g-3"></div>
+  </section>
+
+  <section id="shipTab" class="tab-section card card-body d-none">
+    <div class="d-flex flex-wrap gap-2 align-items-end mb-3">
+      <div><label class="form-label small" for="statusFilter">Status</label>
+        <select id="statusFilter" class="form-select form-select-sm">
+          <option value="">All</option><option>requested</option><option>assigned</option><option>picked_up</option>
+          <option>in_transit</option><option>at_warehouse</option><option>out_for_delivery</option><option>delivered</option>
+          <option>delivery_failed</option><option>returned</option><option>cancelled</option>
+        </select></div>
+      <div><label class="form-label small" for="driverSelect">Driver</label><select id="driverSelect" class="form-select form-select-sm"></select></div>
+      <button id="runBtn" class="btn btn-sm btn-warning" type="button">Send ticked parcels out with this driver</button>
+    </div>
+    <p class="small text-muted">"requested" parcels: assign the chosen driver to collect them. "at warehouse" parcels: tick them, then send them out on a delivery run.</p>
+    <div id="shipList" class="table-responsive"></div>
+    <div id="shipDetails"></div>
+  </section>
+
+  <section id="runsTab" class="tab-section card card-body d-none"><div id="runsList" class="table-responsive"></div></section>
+
+  <section id="usersTab" class="tab-section card card-body d-none">
+    <div id="usersList" class="table-responsive mb-3"></div>
+    <form id="staffForm" novalidate>
+      <h2 class="h6">Create a staff account</h2>
+      <div class="row g-2">
+        <div class="col-md-3"><label class="form-label small" for="sName">Name</label><input id="sName" class="form-control" maxlength="100" /></div>
+        <div class="col-md-3"><label class="form-label small" for="sEmail">Email</label><input id="sEmail" type="email" class="form-control" maxlength="255" /></div>
+        <div class="col-md-2"><label class="form-label small" for="sPhone">Phone</label><input id="sPhone" class="form-control" maxlength="16" /></div>
+        <div class="col-md-2"><label class="form-label small" for="sPassword">Password</label><input id="sPassword" type="password" class="form-control" maxlength="72" autocomplete="new-password" /></div>
+        <div class="col-md-2"><label class="form-label small" for="sRole">Role</label>
+          <select id="sRole" class="form-select"><option value="driver">Driver</option><option value="warehouse">Warehouse</option><option value="admin">Admin</option></select></div>
+      </div>
+      <button class="btn btn-primary mt-3" type="submit">Create account</button>
+    </form>
+  </section>
+
+  <section id="pricesTab" class="tab-section card card-body d-none">
+    <p class="small text-muted">Price = zone + weight band (+ express). Changes apply to new bookings straight away.</p>
+    <div id="pricesList" class="table-responsive"></div>
+  </section>
+
+  <section id="sessionsTab" class="tab-section card card-body d-none">
+    <p class="small text-muted">Everyone logged in right now (server-side sessions). "End session" logs that device out immediately.</p>
+    <div id="sessionsList" class="table-responsive"></div>
+  </section>
+
+  <section id="logTab" class="tab-section card card-body d-none"><div id="logList" class="table-responsive"></div></section>
+</main>
+<script src="config.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

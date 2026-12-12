@@ -113,6 +113,11 @@ $('quoteBtn').addEventListener('click', async () => {
 
 $('bookForm').addEventListener('submit', async (e) => {
   e.preventDefault();
+  // New senders have no saved address yet: explain what to do instead of a technical error
+  if (addresses.length === 0) {
+    showAlert($('bookMsg'), 'Add a pickup address first in the "Pickup addresses" tab, then come back to book.', 'warning');
+    return;
+  }
   try {
     const { shipment } = await api('/shipments', { method: 'POST', body: readBooking() });
     $('bookForm').reset();

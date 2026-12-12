@@ -174,3 +174,32 @@ function setupTabs() {
   buttons.forEach((b) => b.addEventListener('click', () => show(b.dataset.tab)));
   if (buttons.length) show(buttons[0].dataset.tab);
 }
+
+// ---------- Governorate + city dropdowns ----------
+// The places we deliver to come from the server (GET /locations), so the
+// sender can only pick real ones. Choosing a governorate fills the city list.
+let locationsRequest = null;
+async function setupLocationPicker(govId, cityId) {
+  if (!locationsRequest) locationsRequest = api('/locations').then((data) => data.locations);
+  const locations = await locationsRequest;
+  const gov = $(govId);
+  const city = $(cityId);
+  const options = (items, first) => `<option value="">${first}</option>`
+    + items.map((item) => `<option value="${esc(item)}">${esc(item)}</option>`).join('');
+
+  gov.innerHTML = options(Object.keys(locations), 'Choose governorate');
+  const fillCities = () => {
+    const cities = locations[gov.value] || [];
+    city.innerHTML = options(cities, 'Choose city');
+    city.disabled = cities.length === 0;
+  };
+  gov.addEventListener('change', fillCities);
+  fillCities();
+
+  // Returned function sets both dropdowns, e.g. when editing a saved address
+  return (governorate = '', cityName = '') => {
+    gov.value = governorate;
+    fillCities();
+    city.value = cityName;
+  };
+}

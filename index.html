@@ -42,10 +42,10 @@
           <h2 class="h5">How much will it cost?</h2>
           <form id="quoteForm" novalidate>
             <div class="row g-2">
-              <div class="col-6"><label class="form-label small" for="fromGov">From governorate</label><input id="fromGov" class="form-control" value="Cairo" /></div>
-              <div class="col-6"><label class="form-label small" for="fromCity">From city</label><input id="fromCity" class="form-control" value="Nasr City" /></div>
-              <div class="col-6"><label class="form-label small" for="toGov">To governorate</label><input id="toGov" class="form-control" placeholder="Giza" /></div>
-              <div class="col-6"><label class="form-label small" for="toCity">To city</label><input id="toCity" class="form-control" placeholder="Dokki" /></div>
+              <div class="col-6"><label class="form-label small" for="fromGov">From governorate</label><select id="fromGov" class="form-select"></select></div>
+              <div class="col-6"><label class="form-label small" for="fromCity">From city</label><select id="fromCity" class="form-select"></select></div>
+              <div class="col-6"><label class="form-label small" for="toGov">To governorate</label><select id="toGov" class="form-select"></select></div>
+              <div class="col-6"><label class="form-label small" for="toCity">To city</label><select id="toCity" class="form-select"></select></div>
               <div class="col-6"><label class="form-label small" for="weight">Weight (kg, max 20)</label><input id="weight" type="number" min="0.1" max="20" step="0.1" class="form-control" value="1" /></div>
               <div class="col-6 d-flex align-items-end"><div class="form-check"><input id="express" type="checkbox" class="form-check-input" /><label for="express" class="form-check-label">Express</label></div></div>
             </div>

@@ -1,6 +1,8 @@
 // sender.js - a seller's dashboard: book pickups, follow parcels live, manage addresses
 
 let addresses = [];
+let setAddressPlace = () => {};   // fills the address form's dropdowns
+let setRecipientPlace = () => {}; // fills the booking form's dropdowns
 
 // ---------- Pickup addresses (Create, Read, Update, Delete) ----------
 async function loadAddresses() {
@@ -35,7 +37,7 @@ $('addressList').addEventListener('click', async (e) => {
   if (editId) {
     const a = addresses.find((x) => String(x.id) === editId);
     $('addressId').value = a.id;
-    $('aLabel').value = a.label; $('aGov').value = a.governorate; $('aCity').value = a.city;
+    $('aLabel').value = a.label; setAddressPlace(a.governorate, a.city);
     $('aStreet').value = a.street; $('aBuilding').value = a.building; $('aPhone').value = a.contact_phone;
     $('addressFormTitle').textContent = 'Edit address';
     $('addressCancel').classList.remove('d-none');
@@ -53,6 +55,7 @@ $('addressList').addEventListener('click', async (e) => {
 
 function resetAddressForm() {
   $('addressForm').reset();
+  setAddressPlace();
   $('addressId').value = '';
   $('addressFormTitle').textContent = 'Add an address';
   $('addressCancel').classList.add('d-none');
@@ -62,7 +65,7 @@ $('addressCancel').addEventListener('click', resetAddressForm);
 $('addressForm').addEventListener('submit', async (e) => {
   e.preventDefault();
   const body = {
-    label: $('aLabel').value.trim(), governorate: $('aGov').value.trim(), city: $('aCity').value.trim(),
+    label: $('aLabel').value.trim(), governorate: $('aGov').value, city: $('aCity').value,
     street: $('aStreet').value.trim(), building: $('aBuilding').value.trim(), contactPhone: $('aPhone').value.trim()
   };
   const id = $('addressId').value;
@@ -84,8 +87,8 @@ function readBooking() {
     isExpress: $('isExpress').checked,
     description: $('description').value.trim(),
     recipient: {
-      name: $('rName').value.trim(), phone: $('rPhone').value.trim(), governorate: $('rGov').value.trim(),
-      city: $('rCity').value.trim(), street: $('rStreet').value.trim(), building: $('rBuilding').value.trim()
+      name: $('rName').value.trim(), phone: $('rPhone').value.trim(), governorate: $('rGov').value,
+      city: $('rCity').value, street: $('rStreet').value.trim(), building: $('rBuilding').value.trim()
     }
   };
 }
@@ -94,7 +97,7 @@ $('quoteBtn').addEventListener('click', async () => {
   const b = readBooking();
   const pickup = addresses.find((a) => a.id === b.pickupAddressId);
   if (!pickup || !b.recipient.governorate || !b.recipient.city) {
-    showAlert($('bookQuote'), 'Choose a pickup address and enter the buyer\'s governorate and city first', 'warning');
+    showAlert($('bookQuote'), 'Choose a pickup address and the buyer\'s governorate and city first', 'warning');
     return;
   }
   try {
@@ -113,6 +116,7 @@ $('bookForm').addEventListener('submit', async (e) => {
   try {
     const { shipment } = await api('/shipments', { method: 'POST', body: readBooking() });
     $('bookForm').reset();
+    setRecipientPlace();
     $('bookQuote').innerHTML = '';
     $('bookMsg').innerHTML = `<div class="alert alert-success fade-in">
       <strong>Booked!</strong> Tracking number <strong>${esc(shipment.trackingNumber)}</strong>, price ${esc(money(shipment.price))}.<br>
@@ -181,6 +185,8 @@ $('shipmentsList').addEventListener('click', async (e) => {
   if (!user) return;
   renderNav(user);
   setupTabs();
+  setAddressPlace = await setupLocationPicker('aGov', 'aCity');
+  setRecipientPlace = await setupLocationPicker('rGov', 'rCity');
   await loadAddresses();
   loadShipments();
 

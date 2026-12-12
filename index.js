@@ -65,8 +65,8 @@ $('quoteForm').addEventListener('submit', async (e) => {
     weightKg: Number($('weight').value),
     isExpress: $('express').checked
   };
-  if (!body.to.governorate || !body.to.city) {
-    showAlert(box, 'Please enter where the parcel is going');
+  if (!body.from.city || !body.to.city) {
+    showAlert(box, 'Please choose where the parcel is coming from and going to');
     return;
   }
   try {
@@ -100,6 +100,10 @@ async function loadPrices() {
 (async () => {
   renderNav(await currentUser());
   loadPrices();
+  // Governorate + city dropdowns (fixed list from the server)
+  const setFrom = await setupLocationPicker('fromGov', 'fromCity');
+  await setupLocationPicker('toGov', 'toCity');
+  setFrom('Cairo', 'Nasr City');
   // index.html?track=PMS-123456789 opens straight on that parcel
   const fromLink = new URLSearchParams(window.location.search).get('track');
   if (fromLink) {
